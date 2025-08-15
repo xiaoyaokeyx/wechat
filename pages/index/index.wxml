@@ -1,0 +1,38 @@
+<view class="container">
+  <view class="card">
+    <view class="card-title">网址访问工具</view>
+    
+    <view class="input-group">
+      <text class="label">网址：</text>
+      <input type="text" class="input" bindinput="inputUrl" value="{{url}}" placeholder="请输入要访问的网址" />
+    </view>
+    
+    <view class="input-group">
+      <text class="label">访问周期（秒）：</text>
+      <input type="number" class="input" bindinput="inputPeriod" value="{{period}}" placeholder="请输入访问周期" />
+    </view>
+    
+    <view class="input-group">
+      <text class="label">访问次数：</text>
+      <input type="number" class="input" bindinput="inputTimes" value="{{times}}" placeholder="请输入访问次数" />
+    </view>
+    
+    <view class="button-group">
+      <button class="btn-start" type="primary" bindtap="startVisit" disabled="{{isRunning}}">开始</button>
+      <button class="btn-stop" type="warn" bindtap="stopVisit" disabled="{{!isRunning}}">结束</button>
+    </view>
+  </view>
+  
+  <view class="status-card {{isRunning ? 'running' : ''}}">
+    <text class="status-label">状态：</text>
+    <text class="status-text {{status.includes('成功') ? 'success' : status.includes('失败') ? 'error' : ''}}">{{status}}</text>
+    
+    <text class="count-label">已访问次数：</text>
+    <text class="count-value">{{visitedCount}}/{{times}}</text>
+    
+    <view class="progress-bar" wx:if="{{times > 0}}">
+      <view class="progress" style="width: {{(visitedCount/times)*100}}" 
+            wx:if="{{!status.includes('失败') || !status.includes('停止')}}"></view>
+    </view>
+  </view>
+</view>
