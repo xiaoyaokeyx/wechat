@@ -1,0 +1,307 @@
+
+2025-08-20 22:59:50,251:DEBUG:certbot._internal.main:certbot version: 2.1.0
+2025-08-20 22:59:50,251:DEBUG:certbot._internal.main:Location of certbot entry point: /usr/bin/certbot
+2025-08-20 22:59:50,251:DEBUG:certbot._internal.main:Arguments: ['--standalone', '--http-01-address', '240e:3af:e02:a700::961', '-d', 'fnos.xioayaokeyx.top']
+2025-08-20 22:59:50,251:DEBUG:certbot._internal.main:Discovered plugins: PluginsRegistry(PluginEntryPoint#manual,PluginEntryPoint#null,PluginEntryPoint#standalone,PluginEntryPoint#webroot)
+2025-08-20 22:59:50,257:DEBUG:certbot._internal.log:Root logging level set at 30
+2025-08-20 22:59:50,257:DEBUG:certbot._internal.plugins.selection:Requested authenticator standalone and installer None
+2025-08-20 22:59:50,258:DEBUG:certbot._internal.plugins.selection:Single candidate plugin: * standalone
+Description: Spin up a temporary webserver
+Interfaces: Authenticator, Plugin
+Entry point: standalone = certbot._internal.plugins.standalone:Authenticator
+Initialized: <certbot._internal.plugins.standalone.Authenticator object at 0x7f9f12533910>
+Prep: True
+2025-08-20 22:59:50,258:DEBUG:certbot._internal.plugins.selection:Selected authenticator <certbot._internal.plugins.standalone.Authenticator object at 0x7f9f12533910> and installer None
+2025-08-20 22:59:50,258:INFO:certbot._internal.plugins.selection:Plugins selected: Authenticator standalone, Installer None
+2025-08-20 22:59:50,297:DEBUG:certbot._internal.main:Picked account: <Account(RegistrationResource(body=Registration(key=None, contact=(), agreement=None, status=None, terms_of_service_agreed=None, only_return_existing=None, external_account_binding=None), uri='https://acme-v02.api.letsencrypt.org/acme/acct/2598507477', new_authzr_uri=None, terms_of_service=None), 4a19425ee549673fc2a9adcd4f3473f4, Meta(creation_dt=datetime.datetime(2025, 8, 16, 3, 3, 43, tzinfo=<UTC>), creation_host='yx-nas', register_to_eff='1017346331@qq.com'))>
+2025-08-20 22:59:50,298:DEBUG:acme.client:Sending GET request to https://acme-v02.api.letsencrypt.org/directory.
+2025-08-20 22:59:50,299:DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): acme-v02.api.letsencrypt.org:443
+2025-08-20 22:59:51,242:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "GET /directory HTTP/1.1" 200 995
+2025-08-20 22:59:51,244:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Wed, 20 Aug 2025 14:59:51 GMT
+Content-Type: application/json
+Content-Length: 995
+Connection: keep-alive
+Cache-Control: public, max-age=0, no-cache
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "0nGxikW0Ibo": "https://community.letsencrypt.org/t/adding-random-entries-to-the-directory/33417",
+  "keyChange": "https://acme-v02.api.letsencrypt.org/acme/key-change",
+  "meta": {
+    "caaIdentities": [
+      "letsencrypt.org"
+    ],
+    "profiles": {
+      "classic": "https://letsencrypt.org/docs/profiles#classic",
+      "shortlived": "https://letsencrypt.org/docs/profiles#shortlived (not yet generally available)",
+      "tlsserver": "https://letsencrypt.org/docs/profiles#tlsserver"
+    },
+    "termsOfService": "https://letsencrypt.org/documents/LE-SA-v1.5-February-24-2025.pdf",
+    "website": "https://letsencrypt.org"
+  },
+  "newAccount": "https://acme-v02.api.letsencrypt.org/acme/new-acct",
+  "newNonce": "https://acme-v02.api.letsencrypt.org/acme/new-nonce",
+  "newOrder": "https://acme-v02.api.letsencrypt.org/acme/new-order",
+  "renewalInfo": "https://acme-v02.api.letsencrypt.org/acme/renewal-info",
+  "revokeCert": "https://acme-v02.api.letsencrypt.org/acme/revoke-cert"
+}
+2025-08-20 22:59:51,245:DEBUG:certbot._internal.display.obj:Notifying user: Requesting a certificate for fnos.xioayaokeyx.top
+2025-08-20 22:59:51,251:DEBUG:certbot.crypto_util:Generating ECDSA key (2048 bits): /etc/letsencrypt/keys/0019_key-certbot.pem
+2025-08-20 22:59:51,258:DEBUG:certbot.crypto_util:Creating CSR: /etc/letsencrypt/csr/0019_csr-certbot.pem
+2025-08-20 22:59:51,260:DEBUG:acme.client:Requesting fresh nonce
+2025-08-20 22:59:51,261:DEBUG:acme.client:Sending HEAD request to https://acme-v02.api.letsencrypt.org/acme/new-nonce.
+2025-08-20 22:59:51,573:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "HEAD /acme/new-nonce HTTP/1.1" 200 0
+2025-08-20 22:59:51,574:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Wed, 20 Aug 2025 14:59:51 GMT
+Connection: keep-alive
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Replay-Nonce: 54GdiBXEFrxw1ObNkknigX5NcU9CIrowlm0aduR0zlMNQ4RbyV4
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+
+2025-08-20 22:59:51,575:DEBUG:acme.client:Storing nonce: 54GdiBXEFrxw1ObNkknigX5NcU9CIrowlm0aduR0zlMNQ4RbyV4
+2025-08-20 22:59:51,575:DEBUG:acme.client:JWS payload:
+b'{\n  "identifiers": [\n    {\n      "type": "dns",\n      "value": "fnos.xioayaokeyx.top"\n    }\n  ]\n}'
+2025-08-20 22:59:51,577:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/new-order:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMjU5ODUwNzQ3NyIsICJub25jZSI6ICI1NEdkaUJYRUZyeHcxT2JOa2tuaWdYNU5jVTlDSXJvd2xtMGFkdVIwemxNTlE0UmJ5VjQiLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL25ldy1vcmRlciJ9",
+  "signature": "RVLBE_5h50N0Yme-mfy0GBynlHN4b0x8_ooYmm35Llv8LrHhJqN9cI7NYjQYvHgL1Jh9qSUpwgjh9apmVALxFHj2PE1goQrK7GqtEkiK5FeKPRmzoWF8Tof43YpG_J9GcrhLzvV675SNt1vS2_GU0K9k63AwFnyogJtNrSZ4enZwhrW1qaCTtThhW2iWuqV1iQDYcbA-EVw938Pgbb9L5WIcITKyikRzjU478f8cfgOlHqf5QCimN8jhpW9TvE-UiS89a5lskfMALkTwab7YlEFOp6ekq3xg6prwVi8pXzJrJRaUzrWCj_3pyl1bSH7wDbjRw_sNWZRSJ1WiO8fKsg",
+  "payload": "ewogICJpZGVudGlmaWVycyI6IFsKICAgIHsKICAgICAgInR5cGUiOiAiZG5zIiwKICAgICAgInZhbHVlIjogImZub3MueGlvYXlhb2tleXgudG9wIgogICAgfQogIF0KfQ"
+}
+2025-08-20 22:59:52,512:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/new-order HTTP/1.1" 201 354
+2025-08-20 22:59:52,513:DEBUG:acme.client:Received response:
+HTTP 201
+Server: nginx
+Date: Wed, 20 Aug 2025 14:59:51 GMT
+Content-Type: application/json
+Content-Length: 354
+Connection: keep-alive
+Boulder-Requester: 2598507477
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Location: https://acme-v02.api.letsencrypt.org/acme/order/2598507477/419851137917
+Replay-Nonce: 54GdiBXEdTgOcRILEMEdyVoCFVH_zqSBV-XyAh6v29QAfQbmKTw
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "status": "pending",
+  "expires": "2025-08-27T14:59:51Z",
+  "identifiers": [
+    {
+      "type": "dns",
+      "value": "fnos.xioayaokeyx.top"
+    }
+  ],
+  "authorizations": [
+    "https://acme-v02.api.letsencrypt.org/acme/authz/2598507477/571743975967"
+  ],
+  "finalize": "https://acme-v02.api.letsencrypt.org/acme/finalize/2598507477/419851137917"
+}
+2025-08-20 22:59:52,514:DEBUG:acme.client:Storing nonce: 54GdiBXEdTgOcRILEMEdyVoCFVH_zqSBV-XyAh6v29QAfQbmKTw
+2025-08-20 22:59:52,514:DEBUG:acme.client:JWS payload:
+b''
+2025-08-20 22:59:52,517:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/authz/2598507477/571743975967:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMjU5ODUwNzQ3NyIsICJub25jZSI6ICI1NEdkaUJYRWRUZ09jUklMRU1FZHlWb0NGVkhfenFTQlYtWHlBaDZ2MjlRQWZRYm1LVHciLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2F1dGh6LzI1OTg1MDc0NzcvNTcxNzQzOTc1OTY3In0",
+  "signature": "GcuhKjW0SOgKWFuDj5Fucld29ltP_9oURElhZcm44GEizP6IJ2NUN3F7T6gdtZe7ljUT1Eb2M28WtJ4NmZiMHrfgtDNFLN-QiTXw42rNqdd1cZM3W0g0_3BpUZFm9LChc05Jaw3mPV6ToAJIBd0get2v9MMUrBH-dY0IWQiWa5u3uplOQbpbph0rLnQczo9ErVixFrem_0arB32XVswCl5IfjM3v-ftRT8HOPA_dw4UL719s-ZS_D_0dvUY_2iwmC1SVajwxnG0Vr02qYjjAmtxB6thFLGzy2Xi0gBGmQKpdQMGjgAAt9PwdZb067hQ9O8AqxVFEaDs9Kemblo6yJA",
+  "payload": ""
+}
+2025-08-20 22:59:52,832:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/authz/2598507477/571743975967 HTTP/1.1" 200 828
+2025-08-20 22:59:52,833:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Wed, 20 Aug 2025 14:59:52 GMT
+Content-Type: application/json
+Content-Length: 828
+Connection: keep-alive
+Boulder-Requester: 2598507477
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Replay-Nonce: GUOanL466_pl3UNYdlAb1hfQX2w8OOyhwD5j3ErL1kfkpvaqygg
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "identifier": {
+    "type": "dns",
+    "value": "fnos.xioayaokeyx.top"
+  },
+  "status": "pending",
+  "expires": "2025-08-27T14:59:51Z",
+  "challenges": [
+    {
+      "type": "dns-01",
+      "url": "https://acme-v02.api.letsencrypt.org/acme/chall/2598507477/571743975967/dcsQdA",
+      "status": "pending",
+      "token": "fIVGlxCVKaN6YU_g-aknJp-5PC8woClP2AROMdnJUcI"
+    },
+    {
+      "type": "tls-alpn-01",
+      "url": "https://acme-v02.api.letsencrypt.org/acme/chall/2598507477/571743975967/sjTaqQ",
+      "status": "pending",
+      "token": "fIVGlxCVKaN6YU_g-aknJp-5PC8woClP2AROMdnJUcI"
+    },
+    {
+      "type": "http-01",
+      "url": "https://acme-v02.api.letsencrypt.org/acme/chall/2598507477/571743975967/O4t9jQ",
+      "status": "pending",
+      "token": "fIVGlxCVKaN6YU_g-aknJp-5PC8woClP2AROMdnJUcI"
+    }
+  ]
+}
+2025-08-20 22:59:52,833:DEBUG:acme.client:Storing nonce: GUOanL466_pl3UNYdlAb1hfQX2w8OOyhwD5j3ErL1kfkpvaqygg
+2025-08-20 22:59:52,834:INFO:certbot._internal.auth_handler:Performing the following challenges:
+2025-08-20 22:59:52,834:INFO:certbot._internal.auth_handler:http-01 challenge for fnos.xioayaokeyx.top
+2025-08-20 22:59:52,876:DEBUG:acme.standalone:Successfully bound to 240e:3af:e02:a700::961:80 using IPv6
+2025-08-20 22:59:52,876:DEBUG:acme.standalone:Certbot wasn't able to bind to 240e:3af:e02:a700::961:80 using IPv4, this is often expected due to the dual stack nature of IPv6 socket implementations.
+2025-08-20 22:59:52,878:DEBUG:acme.client:JWS payload:
+b'{}'
+2025-08-20 22:59:52,881:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/chall/2598507477/571743975967/O4t9jQ:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMjU5ODUwNzQ3NyIsICJub25jZSI6ICJHVU9hbkw0NjZfcGwzVU5ZZGxBYjFoZlFYMnc4T095aHdENWozRXJMMWtma3B2YXF5Z2ciLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2NoYWxsLzI1OTg1MDc0NzcvNTcxNzQzOTc1OTY3L080dDlqUSJ9",
+  "signature": "nSG_xzZjUX-xa2eGJOK1tbXvncpjqzafV7ERfNQUgGfUVPSiBHrTORN0B5tdxC3kSt3LYOaQgLodLHN5N1GLEuxpnFLRUiBJ1OsKSEo2u7TH0ddyMZie6oqIBRlAr8NKgCkUpfVjnOM70Zw3RBmRYbSsf0Y-kEq80xeGkyMmaKfL6uNe2H7RnZE2CjqmW_JIa6i24Azx9gMSMlNY_4iwoJ26Ny7YQGsUY9EyacT0XUrcj7ee7d3nctTz0Lxe3gP9qf_jsG3r5yBMi75BMzvhJi1LVhsv2bNWqmcizf_Kf290T2pG7gNEVc51uLt_rpx1LcrWSKoX_qLtc4ujgKd7lQ",
+  "payload": "e30"
+}
+2025-08-20 22:59:53,210:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/chall/2598507477/571743975967/O4t9jQ HTTP/1.1" 200 195
+2025-08-20 22:59:53,211:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Wed, 20 Aug 2025 14:59:53 GMT
+Content-Type: application/json
+Content-Length: 195
+Connection: keep-alive
+Boulder-Requester: 2598507477
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index", <https://acme-v02.api.letsencrypt.org/acme/authz/2598507477/571743975967>;rel="up"
+Location: https://acme-v02.api.letsencrypt.org/acme/chall/2598507477/571743975967/O4t9jQ
+Replay-Nonce: 54GdiBXEb65vIu9La-ZIWeNuR1h1pWMhqpqz4coqdhyCaXdQXsA
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "type": "http-01",
+  "url": "https://acme-v02.api.letsencrypt.org/acme/chall/2598507477/571743975967/O4t9jQ",
+  "status": "pending",
+  "token": "fIVGlxCVKaN6YU_g-aknJp-5PC8woClP2AROMdnJUcI"
+}
+2025-08-20 22:59:53,211:DEBUG:acme.client:Storing nonce: 54GdiBXEb65vIu9La-ZIWeNuR1h1pWMhqpqz4coqdhyCaXdQXsA
+2025-08-20 22:59:53,212:INFO:certbot._internal.auth_handler:Waiting for verification...
+2025-08-20 22:59:54,212:DEBUG:acme.client:JWS payload:
+b''
+2025-08-20 22:59:54,216:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/authz/2598507477/571743975967:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMjU5ODUwNzQ3NyIsICJub25jZSI6ICI1NEdkaUJYRWI2NXZJdTlMYS1aSVdlTnVSMWgxcFdNaHFwcXo0Y29xZGh5Q2FYZFFYc0EiLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2F1dGh6LzI1OTg1MDc0NzcvNTcxNzQzOTc1OTY3In0",
+  "signature": "RdfyJgck8zpZY_6aEsozRIi8efAGRB-Y7v5AYkLuhXj1vqqzlZCXlNaYfkzG_Gu01ipcbEdbxLkHXTwLi8CYfxg-5YQHxVQeQOdWKcew7JPA26XR2f0TjP6KYRRdlbFb8fwRV_eGlOLu63qqz08_Yph1U4Ac17TuQVTa7jEYeNuoRxf1HYIbaXiibnDEEe7ss3U7c5DAi47-Hz42Ylg5TF-DFqFk5NdfUkREUSPh2z51vBTxFkLYLwEDhX_8O4qg5ilFDB4NJ0fHhNM_tf6U4Uq6xhF48k4PJqBY3S6rmInasUbSLYKHpDSIoBAiPnaBSbvS8RyuEXRx6Z0MFFYrhQ",
+  "payload": ""
+}
+2025-08-20 22:59:54,530:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/authz/2598507477/571743975967 HTTP/1.1" 200 1083
+2025-08-20 22:59:54,531:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Wed, 20 Aug 2025 14:59:54 GMT
+Content-Type: application/json
+Content-Length: 1083
+Connection: keep-alive
+Boulder-Requester: 2598507477
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Replay-Nonce: GUOanL46Irrgcu8iy5pd5pCVbzOmO_-Oj3LJQ9sadyyRYcYU6rw
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "identifier": {
+    "type": "dns",
+    "value": "fnos.xioayaokeyx.top"
+  },
+  "status": "invalid",
+  "expires": "2025-08-27T14:59:51Z",
+  "challenges": [
+    {
+      "type": "http-01",
+      "url": "https://acme-v02.api.letsencrypt.org/acme/chall/2598507477/571743975967/O4t9jQ",
+      "status": "invalid",
+      "validated": "2025-08-20T14:59:53Z",
+      "error": {
+        "type": "urn:ietf:params:acme:error:connection",
+        "detail": "240e:3af:e02:a700::961: Fetching http://fnos.xioayaokeyx.top/.well-known/acme-challenge/fIVGlxCVKaN6YU_g-aknJp-5PC8woClP2AROMdnJUcI: Connection refused",
+        "status": 400
+      },
+      "token": "fIVGlxCVKaN6YU_g-aknJp-5PC8woClP2AROMdnJUcI",
+      "validationRecord": [
+        {
+          "url": "http://fnos.xioayaokeyx.top/.well-known/acme-challenge/fIVGlxCVKaN6YU_g-aknJp-5PC8woClP2AROMdnJUcI",
+          "hostname": "fnos.xioayaokeyx.top",
+          "port": "80",
+          "addressesResolved": [
+            "240e:3af:e02:a700::961"
+          ],
+          "addressUsed": "240e:3af:e02:a700::961"
+        }
+      ]
+    }
+  ]
+}
+2025-08-20 22:59:54,532:DEBUG:acme.client:Storing nonce: GUOanL46Irrgcu8iy5pd5pCVbzOmO_-Oj3LJQ9sadyyRYcYU6rw
+2025-08-20 22:59:54,532:INFO:certbot._internal.auth_handler:Challenge failed for domain fnos.xioayaokeyx.top
+2025-08-20 22:59:54,532:INFO:certbot._internal.auth_handler:http-01 challenge for fnos.xioayaokeyx.top
+2025-08-20 22:59:54,533:DEBUG:certbot._internal.display.obj:Notifying user: 
+Certbot failed to authenticate some domains (authenticator: standalone). The Certificate Authority reported these problems:
+  Domain: fnos.xioayaokeyx.top
+  Type:   connection
+  Detail: 240e:3af:e02:a700::961: Fetching http://fnos.xioayaokeyx.top/.well-known/acme-challenge/fIVGlxCVKaN6YU_g-aknJp-5PC8woClP2AROMdnJUcI: Connection refused
+
+Hint: The Certificate Authority failed to download the challenge files from the temporary standalone webserver started by Certbot on 240e:3af:e02:a700::961:80. Ensure that the listed domains point to this machine and that it can accept inbound connections from the internet.
+
+2025-08-20 22:59:54,534:DEBUG:certbot._internal.error_handler:Encountered exception:
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/certbot/_internal/auth_handler.py", line 106, in handle_authorizations
+    self._poll_authorizations(authzrs, max_retries, best_effort)
+  File "/usr/lib/python3/dist-packages/certbot/_internal/auth_handler.py", line 206, in _poll_authorizations
+    raise errors.AuthorizationError('Some challenges have failed.')
+certbot.errors.AuthorizationError: Some challenges have failed.
+
+2025-08-20 22:59:54,535:DEBUG:certbot._internal.error_handler:Calling registered functions
+2025-08-20 22:59:54,535:INFO:certbot._internal.auth_handler:Cleaning up challenges
+2025-08-20 22:59:54,536:DEBUG:certbot._internal.plugins.standalone:Stopping server at 240e:3af:e02:a700::961:80...
+2025-08-20 22:59:54,880:DEBUG:certbot._internal.log:Exiting abnormally:
+Traceback (most recent call last):
+  File "/usr/bin/certbot", line 33, in <module>
+    sys.exit(load_entry_point('certbot==2.1.0', 'console_scripts', 'certbot')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/certbot/main.py", line 19, in main
+    return internal_main.main(cli_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/certbot/_internal/main.py", line 1736, in main
+    return config.func(config, plugins)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/certbot/_internal/main.py", line 1590, in certonly
+    lineage = _get_and_save_cert(le_client, config, domains, certname, lineage)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/certbot/_internal/main.py", line 138, in _get_and_save_cert
+    lineage = le_client.obtain_and_enroll_certificate(domains, certname)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/certbot/_internal/client.py", line 516, in obtain_and_enroll_certificate
+    cert, chain, key, _ = self.obtain_certificate(domains)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/certbot/_internal/client.py", line 428, in obtain_certificate
+    orderr = self._get_order_and_authorizations(csr.data, self.config.allow_subset_of_names)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/certbot/_internal/client.py", line 496, in _get_order_and_authorizations
+    authzr = self.auth_handler.handle_authorizations(orderr, self.config, best_effort)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/certbot/_internal/auth_handler.py", line 106, in handle_authorizations
+    self._poll_authorizations(authzrs, max_retries, best_effort)
+  File "/usr/lib/python3/dist-packages/certbot/_internal/auth_handler.py", line 206, in _poll_authorizations
+    raise errors.AuthorizationError('Some challenges have failed.')
+certbot.errors.AuthorizationError: Some challenges have failed.
+2025-08-20 22:59:54,884:ERROR:certbot._internal.log:Some challenges have failed.

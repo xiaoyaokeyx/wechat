@@ -16,7 +16,7 @@
       <text class="label">访问次数：</text>
       <input type="number" class="input" bindinput="inputTimes" value="{{times}}" placeholder="请输入访问次数" />
     </view>
-    
+
     <view class="button-group">
       <button class="btn-start" type="primary" bindtap="startVisit" disabled="{{isRunning}}">开始</button>
       <button class="btn-stop" type="warn" bindtap="stopVisit" disabled="{{!isRunning}}">结束</button>
